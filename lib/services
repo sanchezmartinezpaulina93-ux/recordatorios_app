@@ -1,0 +1,18 @@
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/reminder.dart';
+
+class ReminderStorage {
+  static const _key = 'saved_reminders_v1';
+
+  Future<List<Reminder>> loadReminders() async {
+    final prefs = await SharedPreferences.getInstance();
+    final rawList = prefs.getStringList(_key) ?? [];
+    return rawList.map((item) => Reminder.fromJson(item)).toList();
+  }
+
+  Future<void> saveReminders(List<Reminder> reminders) async {
+    final prefs = await SharedPreferences.getInstance();
+    final rawList = reminders.map((item) => item.toJson()).toList();
+    await prefs.setStringList(_key, rawList);
+  }
+}
